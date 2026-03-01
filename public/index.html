@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screen Mirroring System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Screen Mirroring</h1>
+            <p>MUST Presentation System</p>
+        </header>
+
+        <main>
+            <div class="role-selector" id="roleSelector">
+                <h2>Select Your Role</h2>
+                <div class="role-buttons">
+                    <button class="btn btn-primary" onclick="selectRole('presenter')">
+                        🎤 Presenter
+                    </button>
+                    <button class="btn btn-secondary" onclick="selectRole('student')">
+                        👥 Student
+                    </button>
+                </div>
+            </div>
+
+            <div class="presenter-view" id="presenterView" style="display: none;">
+                <div class="card">
+                    <h2>🎤 Presenter Controls</h2>
+                    
+                    <div class="form-group">
+                        <label for="createRoomId">Room ID:</label>
+                        <input type="text" id="createRoomId" placeholder="Auto-generated or enter custom">
+                        <button class="btn btn-primary" onclick="createRoom()">
+                            🏠 Create Room
+                        </button>
+                    </div>
+                    
+                    <div id="roomInfo" style="display: none;">
+                        <p><strong>Room ID:</strong> <span id="currentRoomId"></span></p>
+                        <p><strong>Students:</strong> <span id="studentCount">0</span></p>
+                    </div>
+                    
+                    <div class="control-buttons">
+                        <button class="btn btn-success" id="startShareBtn" onclick="startScreenShare()">
+                            📺 Start Screen Share
+                        </button>
+                        <button class="btn btn-danger" id="stopShareBtn" onclick="stopScreenShare()" style="display: none;">
+                            ⏹ Stop Sharing
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Participants List -->
+                <div class="card">
+                    <h2>👥 Participants</h2>
+                    <div id="participantsList" class="participants-list">
+                        <p class="no-participants">No participants yet</p>
+                    </div>
+                </div>
+
+                <div class="screen-section">
+                    <h2>Screen Sharing</h2>
+                    <div class="screen-controls">
+                        <button class="btn btn-success" id="startShareBtn" onclick="startScreenShare()">
+                            🖥️ Start Screen Share
+                        </button>
+                        <button class="btn btn-warning" id="stopShareBtn" onclick="stopScreenShare()" style="display: none;">
+                            ⏹️ Stop Screen Share
+                        </button>
+                    </div>
+                    <div id="previewContainer" class="preview-container" style="display: none;">
+                        <h3>Your Screen Preview:</h3>
+                        <video id="previewVideo" autoplay muted playsinline></video>
+                    </div>
+                </div>
+
+                <div class="status-section">
+                    <h3>Connection Status</h3>
+                    <div id="connectionStatus" class="status-indicator status-disconnected">
+                        🔴 Not Connected
+                    </div>
+                    <div id="logContainer" class="log-container">
+                        <h4>Activity Log:</h4>
+                        <div id="logMessages"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="student-view" id="studentView" style="display: none;">
+                <div class="card">
+                    <h2>🎓 Join Presentation</h2>
+                    
+                    <!-- Student Registration Form -->
+                    <div class="form-group">
+                        <label for="studentName">Full Name:</label>
+                        <input type="text" id="studentName" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="studentEmail">Email (@std.must.ac.ug):</label>
+                        <input type="email" id="studentEmail" placeholder="your.name@std.must.ac.ug" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="joinRoomId">Room ID:</label>
+                        <input type="text" id="joinRoomId" placeholder="Enter room ID">
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="joinRoom()">
+                        🚀 Join Room
+                    </button>
+                    
+                    <div id="joinedRoomInfo" style="display: none;">
+                        <p><strong>Room:</strong> <span id="joinedRoomId"></span></p>
+                        <p><strong>Status:</strong> <span id="connectionStatusText">Connecting...</span></p>
+                        <button class="btn btn-secondary" onclick="leaveRoom()">Leave Room</button>
+                    </div>
+                </div>
+
+                <div class="screen-section">
+                    <h2>Presentation Screen</h2>
+                    <div id="screenContainer" class="screen-container">
+                        <div id="waitingMessage" class="waiting-message">
+                            <p>👋 Waiting for presenter to start sharing...</p>
+                            <div class="loading-spinner"></div>
+                        </div>
+                        <video id="screenVideo" autoplay playsinline style="display: none;"></video>
+                    </div>
+                </div>
+
+                <div class="controls-section">
+                    <button class="btn btn-small" onclick="toggleFullscreen()">
+                        📺 Fullscreen
+                    </button>
+                    <button class="btn btn-small" onclick="toggleQuality()">
+                        🎨 Quality: <span id="qualityText">Auto</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="webrtc-utils.js"></script>
+    <script src="utils.js"></script>
+    <script src="presenter.js"></script>
+    <script src="student.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
